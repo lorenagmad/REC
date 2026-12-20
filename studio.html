@@ -265,9 +265,11 @@ es:{ studio:'Estudio', help:'Ayuda', pNew:'Nuevo', pOpen:'Abrir proyecto', pSave
   rkGala:s=>`Gala de premios: ${s}`, rkSub:(n,m,d)=>`${n} concurso${n===1?'':'s'}, con un máximo posible de ${m} puntos. ${d}`, rkPos:'Puesto', rkWho:'Concursante', rkWhoId:'Identificador', rkDone:'Concursos', rkHits:'Aciertos', rkPts:'Puntos',
   rkPlaces:['REC de oro','REC de plata','REC de bronce'], rkNoBonus:'Sin bonificación', rkLegAbs:'Bonificación según el porcentaje de la puntuación máxima:', rkLegRel:'Bonificación relativa: quien más puntos logra obtiene el máximo y el resto, en proporción.',
   rkFoot:'Ranking elaborado a partir de los resguardos válidos recibidos. Si detectas un error en tus datos, comunícalo a tu profesor o profesora.', rkEmpty:'Todavía no hay resguardos válidos.',
-  anLoad:'Carga los archivos .json (xAPI) de los concursos con análisis activado (puedes mezclar varios concursos).', anXapi:'Descargar todas las interacciones en xAPI', anXapiNote:'Un único archivo con las declaraciones xAPI de todos los resguardos cargados, listo para importar en un LRS. Con «Anonimizar», sale sin nombres ni identificadores.', anDrop:'Arrastra aquí los archivos .json', anView:'Vista', anOne:'Un concurso', anCourse:'Todo lo cargado: temas y retención',
+  anLoad:'Carga los archivos .xapi.json de los concursos con análisis activado: resguardos y registros de práctica (puedes mezclar varios concursos).', anXapi:'Descargar todas las interacciones en xAPI', anXapiNote:'Un único archivo con las declaraciones xAPI de todos los resguardos cargados, listo para importar en un LRS. Con «Anonimizar», sale sin nombres ni identificadores.', anDrop:'Arrastra aquí los archivos .json', anView:'Vista', anOne:'Un concurso', anCourse:'Todo lo cargado: temas y retención',
   anAnon:'Anonimizar (identificador genérico en lugar del nombre y el ID)', anLoaded:(f,q)=>`${f} resguardos con análisis de ${q} concursos.`, anBad:f=>`«${f}» no es un resguardo de REC con análisis.`,
-  anUnknown:f=>`«${f}» es de un concurso que no está en este proyecto.`, anMod:(f,n)=>`«${f}» (${n}) ha sido modificado: no se tiene en cuenta.`, anDupl:(n,c)=>`${n} tiene dos resguardos de «${c}»: se usa el de más puntos.`,
+  anUnknown:f=>`«${f}» es de un concurso que no está en este proyecto.`, anMod:(f,n)=>`«${f}» (${n}) ha sido modificado: no se tiene en cuenta.`,
+  anKey:(c,n)=>`${n} resguardo(s) de «${c}» se hicieron con un concurso publicado desde otro proyecto (otras contraseñas y otra clave): no están modificados, pero este proyecto no puede verificarlos. Abre con «Abrir proyecto» el proyecto con el que publicaste ese concurso.`,
+  anKeyProb:(c,n)=>`Ninguno de los ${n} resguardos de «${c}» se puede verificar. Lo más probable es que el concurso se publicara desde otro proyecto (otras contraseñas y otra clave), no que estén modificados. Abre con «Abrir proyecto» el proyecto con el que lo publicaste.`, anDupl:(n,c)=>`${n} tiene dos resguardos de «${c}»: se usa el de más puntos.`,
   anSummary:'Resumen', anStudents:'alumnos', anHit:'de aciertos de media', anPts:'puntos de media', anTime:'tiempo medio de respuesta', anTo:'respuestas sin contestar a tiempo',
   anIdeas:'Para la próxima clase', anReview:'Repaso en clase: proyectar las preguntas más falladas', anMap:'Mapa de rapidez y acierto',
   anMapNote:'Cada punto es un alumno. Arriba a la derecha, quien acierta y responde rápido. Abajo a la derecha, quien responde rápido pero falla, lo que puede indicar ideas equivocadas de las que no es consciente. Las líneas marcan la mediana del grupo.',
@@ -356,9 +358,11 @@ en:{ studio:'Studio', help:'Help', pNew:'New', pOpen:'Open project', pSave:'Save
   rkGala:s=>`Awards show: ${s}`, rkSub:(n,m,d)=>`${n} contest${n===1?'':'s'}, with a maximum possible score of ${m} points. ${d}`, rkPos:'Rank', rkWho:'Contestant', rkWhoId:'ID', rkDone:'Contests', rkHits:'Correct', rkPts:'Points',
   rkPlaces:['Gold REC','Silver REC','Bronze REC'], rkNoBonus:'No bonus', rkLegAbs:'Bonus by percentage of the maximum score:', rkLegRel:'Relative bonus: the top scorer gets the maximum and the rest in proportion.',
   rkFoot:'Ranking based on the valid tickets received. If you find an error in your data, tell your teacher.', rkEmpty:'There are no valid tickets yet.',
-  anLoad:'Load the .json (xAPI) files from contests with analysis enabled (you can mix several contests).', anXapi:'Download all interactions as xAPI', anXapiNote:'A single file with the xAPI statements from all loaded tickets, ready to import into an LRS. With “Anonymise”, names and IDs are removed.', anDrop:'Drop the .json files here', anView:'View', anOne:'One contest', anCourse:'Everything loaded: topics and retention',
+  anLoad:'Load the .xapi.json files from contests with analysis enabled: tickets and practice logs (you can mix several contests).', anXapi:'Download all interactions as xAPI', anXapiNote:'A single file with the xAPI statements from all loaded tickets, ready to import into an LRS. With “Anonymise”, names and IDs are removed.', anDrop:'Drop the .json files here', anView:'View', anOne:'One contest', anCourse:'Everything loaded: topics and retention',
   anAnon:'Anonymise (generic identifier instead of name and ID)', anLoaded:(f,q)=>`${f} tickets with analysis from ${q} contests.`, anBad:f=>`“${f}” is not a REC ticket with analysis.`,
-  anUnknown:f=>`“${f}” belongs to a contest that is not in this project.`, anMod:(f,n)=>`“${f}” (${n}) has been modified: it is not counted.`, anDupl:(n,c)=>`${n} has two tickets for “${c}”: the highest score is used.`,
+  anUnknown:f=>`“${f}” belongs to a contest that is not in this project.`, anMod:(f,n)=>`“${f}” (${n}) has been modified: it is not counted.`,
+  anKey:(c,n)=>`${n} ticket(s) for “${c}” were made with a contest published from another project (other passwords and another key): they are not modified, but this project cannot verify them. Use “Open project” to open the project you published that contest from.`,
+  anKeyProb:(c,n)=>`None of the ${n} tickets for “${c}” can be verified. Most likely the contest was published from another project (other passwords and another key), rather than the tickets being modified. Use “Open project” to open the project you published it from.`, anDupl:(n,c)=>`${n} has two tickets for “${c}”: the highest score is used.`,
   anSummary:'Summary', anStudents:'students', anHit:'average correct answers', anPts:'average points', anTime:'average response time', anTo:'answers not given in time',
   anIdeas:'For the next class', anReview:'Class review: project the most missed questions', anMap:'Speed and accuracy map',
   anMapNote:'Each dot is a student. Top right: correct and fast. Bottom right: fast but wrong, which may indicate misconceptions they are unaware of. The lines mark the group median.',
@@ -844,6 +848,8 @@ function renderPublish(){
 
 /* ---------- 5. resultados ---------- */
 let RTAB = 'ranking';
+/* huella del concurso (la misma que pone el plató en el resguardo desde la v1.1.1) */
+const contestFp = c => cyrb53(`${c.salt}|${c.id}|fp`).toString(36).toUpperCase();
 function makeCode(c, id, pts, hits, max, n){ const extra = (max && n && max !== n*1000) ? `|${max}` : ''; const a = cyrb53(`${c.salt}|${c.id}|${normId(id)}|${pts}|${hits}${extra}`).toString(36).toUpperCase().padStart(11,'0'); return `${a.slice(0,4)}-${a.slice(4,8)}-${a.slice(8,11)}`; }
 function renderResults(){
   $('tab-results').innerHTML = `<h1>${t('rTitle')}</h1><p class="lead">${t('rLead')}</p>
@@ -890,11 +896,13 @@ function renderRanking(){
   $('rkGo').onclick = buildRanking;
   if(RKLAST && RKLAST.sec===RK.sec) paintRanking();
   function buildRanking(){
-    const list = qs(), tks = parseTickets(RK.text), issues=[], best={}; let other=0;
+    const list = qs(), tks = parseTickets(RK.text), issues=[], best={}, badBy={}, okBy={}; let other=0;
     tks.forEach(tk=>{ const c = list.find(x=>x.title===tk.title); const who=`${tk.name||'—'} (${tk.id||'?'})`;
       if(!c){ other++; return; } if(!tk.id||!tk.code||isNaN(tk.hits)){ issues.push(['ko',t('rkIncomplete',who)]); return; }
-      if(makeCode(c,tk.id,tk.pts,tk.hits,tk.max,tk.n)!==tk.code){ issues.push(['ko',t('rkBad',who,c.name||c.title,fmt(tk.pts))]); return; }
+      if(makeCode(c,tk.id,tk.pts,tk.hits,tk.max,tk.n)!==tk.code){ issues.push(['ko',t('rkBad',who,c.name||c.title,fmt(tk.pts))]); badBy[c.uid]=(badBy[c.uid]||0)+1; return; }
+      okBy[c.uid] = true;
       const k=tk.id+'|'+c.uid; if(best[k]){ issues.push(['warn',t('rkDup',who,c.name||c.title)]); if(tk.pts<=best[k].pts) return; } best[k]={...tk, c}; });
+    list.forEach(c=>{ if(badBy[c.uid]>=2 && !okBy[c.uid]) issues.unshift(['ko',t('anKeyProb',c.name||c.title,badBy[c.uid])]); });
     if(other) issues.push(['warn',t('rkOther',other)]);
     if(RK.pracSkipped) issues.push(['info',t('rkPracSkipped',RK.pracSkipped)]);
     const mx = list.reduce((s,c)=>{ const tk=Object.values(best).find(x=>x.c.uid===c.uid && x.max); return s + (tk? tk.max : c.qids.length*(c.settings.points_max||1000)); }, 0);
@@ -1029,6 +1037,8 @@ const avg = a => a.length ? a.reduce((s,x)=>s+x,0)/a.length : null;
 const median = a => { if(!a.length) return null; const b=[...a].sort((x,y)=>x-y), m=Math.floor(b.length/2); return b.length%2?b[m]:(b[m-1]+b[m])/2; };
 const anonOf = id => 'A' + cyrb53(`${P.adapt}|anon|${normId(id)}`).toString(36).toUpperCase().padStart(7,'0').slice(0,6);
 async function anLoad(list){
+  const fails = {}, okBy = {}, keys = {};
+  const keyBad = (c, sure) => { const k = keys[c.uid] = keys[c.uid] || {c, n:0, sure:false}; k.n++; k.sure = k.sure || sure; };
   for(const f of list){
     let o, st=null, j; try{ j = JSON.parse(await f.text()); }catch(e){ AN.issues.push(['ko',t('anBad',f.name)]); continue; }
     if(isPracticeLog(j)){ loadPractice(j, f.name); continue; }   /* registro de práctica: va aparte, no es un resguardo */
@@ -1040,13 +1050,25 @@ async function anLoad(list){
     const c = P.contests.find(x=>x.id===r.cid); if(!c){ AN.issues.push(['ko',t('anUnknown',f.name)]); continue; }
     const okCode = makeCode(c, r.sid, r.points, r.correct, r.max, r.questions) === r.code;
     const okDet = cyrb53(`${c.salt}|${c.id}|${normId(r.sid)}|${JSON.stringify(r.raw)}`).toString(36).toUpperCase() === r.check;
-    if(!okCode || !okDet){ AN.issues.push(['ko',t('anMod',f.name,r.name)]); continue; }
+    if(!okCode || !okDet){
+      /* con huella (v1.1.1+): si no coincide, el resguardo es de otro proyecto, no está modificado; sin huella se decide al final */
+      if(o.contest_fp && o.contest_fp !== contestFp(c)) keyBad(c, true);
+      else if(o.contest_fp) AN.issues.push(['ko',t('anMod',f.name,r.name)]);
+      else (fails[c.uid] = fails[c.uid] || {c, list:[]}).list.push([f.name, r.name]);
+      continue; }
+    okBy[c.uid] = true;
     r.c = c; r.sid = normId(r.sid); r.anon = r.anon || anonOf(r.sid); r._st = st;
     r.detail.forEach(d=>{ d.lim = d.limit || TDEF[d.type] || 20; d.rel = d.seconds!=null ? Math.min(1, d.seconds/d.lim) : null; d.topic = d.topic || t('noTopic'); });
     const dup = AN.files.find(x=>x.c.uid===c.uid && x.sid===r.sid);
     if(dup){ if(dup.code===r.code) continue; AN.issues.push(['warn',t('anDupl',r.name,c.name||c.title)]); if(dup.points>=r.points) continue; AN.files.splice(AN.files.indexOf(dup),1); }
     AN.files.push(r);
   }
+  /* resguardos sin huella que no se verifican: si ninguno de su concurso se verifica, el problema es el proyecto, no los resguardos */
+  Object.values(fails).forEach(({c, list}) => {
+    if(!okBy[c.uid] && list.length >= 2) AN.issues.push(['ko', t('anKeyProb', c.name||c.title, list.length)]);
+    else list.forEach(([fn, n]) => AN.issues.push(['ko', t('anMod', fn, n)]));
+  });
+  Object.values(keys).forEach(({c, n}) => AN.issues.push(['ko', t('anKey', c.name||c.title, n)]));
   renderAnalysis();
 }
 const whoA = f => AN.anon ? f.anon : f.name;

@@ -465,6 +465,8 @@ const escH = t => String(t??'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','
 const fmtN = n => n.toLocaleString(LANG==='es'?'es-ES':'en-GB');
 function cyrb53(str, seed=0){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0);}
 const normId = s => (s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+/* huella del concurso publicado: el estudio la compara con la de su proyecto para distinguir un resguardo modificado de uno hecho con otro proyecto */
+const contestFp = Q => cyrb53(`${Q.salt}|${Q.id}|fp`).toString(36).toUpperCase();
 function makeCode(id, pts, hits, Q, max){
   const extra = (max && max !== Q.questions.length*1000) ? `|${max}` : '';
   const a = cyrb53(`${Q.salt}|${Q.id}|${normId(id)}|${pts}|${hits}${extra}`).toString(36).toUpperCase().padStart(11,'0');
@@ -898,7 +900,7 @@ function pracDownload(qid, sid){
     all.push(...st);
   });
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(all,null,1)],{type:'application/json'}));
-  a.download=`${L().pracFile}-${qid}-${sid}.json`; document.body.appendChild(a); a.click(); a.remove();
+  a.download=`${L().pracFile}-${qid}-${sid}.xapi.json`; document.body.appendChild(a); a.click(); a.remove();
 }
 function ticketText(r){ const k=L().tk;
   return `REC | ${QUIZ.title}\n${k.name}: ${r.name}\n${k.sid}: ${r.id}\n${k.pts}: ${r.score}\n${k.hits}: ${r.hits}/${r.n}\n${k.max}: ${r.max||r.n*1000}` + (r.extra?`\n${k.extra}: +${r.extra} %`:'') + `\n${k.date}: ${r.date}\n${k.code}: ${r.code}`; }
@@ -919,7 +921,7 @@ function renderFinal(r, again){
     const detail = r.log.map((l,i)=>({n:i+1, id:l.name, topic:l.tema||'', type:l.tipo||'', question:l.q, result:l.res, chosen:l.sel, answer:l.good, options:l.opciones||[], seconds:l.t, limit:l.limite??null, points:l.pts}));
     const check = cyrb53(`${QUIZ.salt}|${QUIZ.id}|${r.id}|${JSON.stringify(detail)}`).toString(36).toUpperCase();
     const file = {format:'rec-result-1', contest:QUIZ.title, contest_id:QUIZ.id, name:r.name, student_id:r.id, anon_id:anonId(r.id), points:r.score, correct:r.hits, questions:r.n, max, extra_time:r.extra||0,
-                  date:r.date, code:r.code, ticket:ticketText(r), detail, check};
+                  date:r.date, code:r.code, ticket:ticketText(r), detail, check, contest_fp:contestFp(QUIZ)};
     const statements = buildXapi({base: location.origin + location.pathname.replace(/[^/]*$/,''), lang: LANG==='es'?'es-ES':'en-GB', platform:'REC', quiz:{id:QUIZ.id, title:QUIZ.title},
       actor:{name:r.name, id:r.id}, log:r.log, start:r.start||new Date().toISOString(), end:r.end||new Date().toISOString(), total:r.score, max, maxQ:Math.round(max/r.n), extra:r.extra||0, record:file});
     const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(statements,null,1)],{type:'application/json'}));

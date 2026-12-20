@@ -127,7 +127,7 @@ Share your site’s address (e.g. on your learning platform) and say the passwor
 - before practising, students type their name and ID, as in the scored mode;
 - they practise without points or clock as many times as they like. Although they do not see the clock, the time of each answer is recorded for the analysis;
 - each practice session is added to a log in their browser, one per contest and student;
-- when they have finished reviewing, they press **Download my practice log**, on the practice end screen or on the contest card on the home page, and send you that file (`practice-<contest>-<id>.json`; in Spanish, `practica-…`). It contains all their practice sessions in xAPI format.
+- when they have finished reviewing, they press **Download my practice log**, on the practice end screen or on the contest card on the home page, and send you that file (`practice-<contest>-<id>.xapi.json`; in Spanish, `practica-…`). It contains all their practice sessions in xAPI format.
 
 The log is kept in the browser used to practise. If a student practises on several devices (e.g. phone and laptop), they should send one file from each: the studio merges them without duplicating sessions. If the contest does not have analysis enabled, practice stays anonymous and produces no file.
 
@@ -155,7 +155,7 @@ The bonus does not have to be exam questions: its name is free text (e.g. “ten
 
 ### Analysis
 
-Load the `.json` files from contests with analysis and, if you have them, the practice logs (e.g. all submissions from a Moodle assignment). There are three views:
+Load the `.xapi.json` files from contests with analysis (tickets) and, if you have them, the practice logs (e.g. all submissions from a Moodle assignment). There are three views:
 
 - **One contest:** summary, ideas for the next class, speed and accuracy map (masters it, knows but hesitates, rushes and needs review), question-by-question analysis (difficulty, most common mistake and whether the question discriminates) and student by student.
 - **Everything loaded:** mastery by topic and retention between a section’s contests and its global test.
@@ -196,3 +196,5 @@ Load the `.json` files from contests with analysis and, if you have them, the pr
 **When I open the studio, a notice about an “earlier project in this browser” appears.** Versions before 1.1.0 kept a single project for every site in the same browser, which is why another subject’s data could appear. Now each site keeps its own. If that old project belongs to this site, press “Recover it here”; if you are starting another subject, “Ignore and start a new one”.
 
 **I lost my studio project.** If you cleared the browser data, open the copy you saved with **Save project**. That is why it is worth saving it every now and then.
+
+**The studio says that no ticket for a contest can be verified, or that they were made with a contest published from another project.** The tickets are not modified: the contest students play was published from another project, with other passwords and another key. This happens, for example, if you open the studio from another folder or address (each keeps its own project) or if you created the contest again after publishing it. Use **Open project** to open the project you published that contest from: it is the one with the same passwords you gave in class.

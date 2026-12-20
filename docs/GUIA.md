@@ -127,7 +127,7 @@ Comparte la dirección de tu sitio (por ejemplo, en el campus virtual) y di la c
 - antes de practicar, el alumno escribe su nombre y su identificador, como en el modo evaluable;
 - practica sin puntos y sin reloj tantas veces como quiera. Aunque no vea el reloj, se registra el tiempo de cada respuesta para el análisis;
 - cada práctica se acumula en su navegador, en un registro por concurso y alumno;
-- cuando termine de repasar, pulsa **Descargar mi registro de práctica**, en la pantalla final de la práctica o en la tarjeta del concurso de la portada, y te envía ese archivo (`practica-<concurso>-<identificador>.json`; en inglés, `practice-…`). Contiene todas sus prácticas en formato xAPI.
+- cuando termine de repasar, pulsa **Descargar mi registro de práctica**, en la pantalla final de la práctica o en la tarjeta del concurso de la portada, y te envía ese archivo (`practica-<concurso>-<identificador>.xapi.json`; en inglés, `practice-…`). Contiene todas sus prácticas en formato xAPI.
 
 El registro se guarda en el navegador donde se practica. Si un alumno practica en varios dispositivos (por ejemplo, en el móvil y en el portátil), debe enviar un archivo desde cada uno: el estudio los une sin duplicar prácticas. Si el concurso no tiene el análisis activado, la práctica sigue siendo anónima y no genera ningún archivo.
 
@@ -155,7 +155,7 @@ La bonificación no tiene por qué ser de preguntas: su nombre es libre (por eje
 
 ### Análisis
 
-Carga los archivos `.json` de los concursos con análisis y, si los tienes, los registros de práctica (por ejemplo, todas las entregas de una tarea de Moodle). Hay tres vistas:
+Carga los archivos `.xapi.json` de los concursos con análisis (resguardos) y, si los tienes, los registros de práctica (por ejemplo, todas las entregas de una tarea de Moodle). Hay tres vistas:
 
 - **Un concurso:** resumen, ideas para la próxima clase, mapa de rapidez y acierto (domina, sabe pero duda, se precipita y necesita repaso), análisis pregunta a pregunta (dificultad, error más frecuente y si la pregunta distingue a quien sabe) y alumno a alumno.
 - **Todo lo cargado:** dominio por tema y retención entre los concursos de una sección y su evaluación global.
@@ -196,3 +196,5 @@ Carga los archivos `.json` de los concursos con análisis y, si los tienes, los 
 **Al abrir el estudio aparece un aviso sobre un «proyecto anterior en este navegador».** Las versiones anteriores a la 1.1.0 guardaban un único proyecto para todos los sitios del mismo navegador, por eso podían aparecer los datos de otra asignatura. Ahora cada sitio guarda el suyo. Si ese proyecto antiguo es el de este sitio, pulsa «Recuperarlo aquí»; si estás empezando otra asignatura, «Ignorar y empezar uno nuevo».
 
 **He perdido el proyecto del estudio.** Si borraste los datos del navegador, ábrelo desde la copia que guardaste con **Guardar proyecto**. Por eso conviene guardarlo de vez en cuando.
+
+**El estudio dice que ningún resguardo de un concurso se puede verificar, o que se hicieron con un concurso publicado desde otro proyecto.** Los resguardos no están modificados: el concurso que juega el alumnado se publicó desde otro proyecto, con otras contraseñas y otra clave. Pasa, por ejemplo, si abres el estudio desde otra carpeta o desde otra dirección (cada una guarda su propio proyecto) o si creaste el concurso de nuevo después de publicarlo. Abre con **Abrir proyecto** el proyecto con el que publicaste ese concurso: es el que tiene las mismas contraseñas que diste en clase.
