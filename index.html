@@ -115,12 +115,13 @@ details.extra summary{cursor:pointer;font-weight:700;font-size:15px}
 .watch p{margin:0;color:var(--soft);font-size:15px}
 .watch .btn.ready{background:var(--rec)}
 .tc{position:relative;height:50px;border-radius:10px;background:var(--ink);overflow:hidden;color:#fff;font-family:var(--mono)}
-.tc .ticks{position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 1px,transparent 1px calc(100% / var(--secs)))}
-.tc .fill{position:absolute;inset:0 auto 0 0;width:0;background:#2C3442}
-.tc .head{position:absolute;top:0;bottom:0;width:3px;left:0;background:var(--rec);box-shadow:0 0 10px var(--rec)}
-.tc .read{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 14px;font-weight:700;font-variant-numeric:tabular-nums}
-.tc .read .lbl{opacity:.6;font-size:12px;margin-right:6px}
-.tc.late .fill{background:#5A1D1B}
+/* tiempo de la pregunta: un brillo que va y viene con calma; los segundos solo aparecen en los últimos 10 */
+.tc .calm{position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08) 35%,rgba(255,255,255,.16) 50%,rgba(255,255,255,.08) 65%,transparent);animation:glide 6s ease-in-out infinite alternate}
+@keyframes glide{from{transform:translateX(-60%)}to{transform:translateX(210%)}}
+@media (prefers-reduced-motion:reduce){.tc .calm{animation:none;left:30%}}
+.tc .read{position:absolute;inset:0;display:flex;justify-content:flex-end;align-items:center;padding:0 14px;font-weight:700;font-variant-numeric:tabular-nums}
+.tc .secs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:24px;line-height:1;opacity:0;transition:opacity .6s ease}
+.tc.last .secs{opacity:1}
 .answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .answers.grid1{grid-template-columns:1fr}
 @media (max-width:600px){.answers{grid-template-columns:1fr}}
@@ -287,8 +288,8 @@ html.a11y-hc .mrow,html.a11y-hc .olist li,html.a11y-hc .solbox,html.a11y-hc .rul
     <div class="qtext" id="qText"></div>
     <div class="media" id="qMedia"></div>
     <div class="watch hidden" id="qWatch"><p data-t="watch"></p><button class="btn" id="btnReady" data-t="answerBtn"></button></div>
-    <div class="tc hidden" id="tl" aria-hidden="true"><div class="fill" id="tlFill"></div><div class="ticks"></div><div class="head" id="tlHead"></div>
-      <div class="read"><span><span class="lbl">TC</span><span id="tlSecs"></span></span><span id="tlPts"></span></div></div>
+    <div class="tc hidden" id="tl" aria-hidden="true"><div class="calm"></div>
+      <div class="read"><span class="secs" id="tlSecs"></span></div></div>
     <div class="answers hidden" id="qAns"></div>
     <button class="btn hidden" id="btnConfirm"></button>
     <div class="verdict hidden" id="verdict" role="status"></div>
@@ -802,13 +803,11 @@ function startAnswering(){
   const T = (q.time || CFG.tiempos[TKEY[q.type]] || 20) * S.factor;
   S.timer = { t0: performance.now(), T, raf: 0, done:false };
   if(PRACTICE){ $('tl').classList.add('hidden'); return; }
-  $('tl').style.setProperty('--secs', Math.round(T)); $('tl').classList.remove('hidden','late');
+  $('tl').classList.remove('hidden','last'); $('tlSecs').textContent = '';
   const tick = () => { if(S.timer.done) return;
     const t = (performance.now()-S.timer.t0)/1000, f = Math.min(t/T,1), left = Math.max(0, T-t);
-    $('tlFill').style.width = (f*100)+'%'; $('tlHead').style.left = (f*100)+'%';
-    $('tlSecs').textContent = `00:${String(Math.floor(left)).padStart(2,'0')}:${String(Math.floor((left%1)*25)).padStart(2,'0')}`;
-    $('tlPts').textContent = `${L().worth} ${fmtN(Math.round(MAXP - (MAXP-MINP)*f))}`;
-    $('tl').classList.toggle('late', left < 5);
+    const last = left <= 10; $('tl').classList.toggle('last', last);
+    if(last) $('tlSecs').textContent = String(Math.ceil(left));
     const sLeft = Math.ceil(left); if(sLeft<=5 && sLeft>0 && sLeft!==S.timer.lastTick){ S.timer.lastTick=sLeft; SFX.tick(); }
     if(f>=1){ finish(null); return; } S.timer.raf = requestAnimationFrame(tick); };
   tick();
